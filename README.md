@@ -291,13 +291,4 @@ The project uses lockfiles for reproducible dependency installation:
 - `frontend/package-lock.json` for the React application
 
 The dependency baseline was refreshed recently maintenance cycle.
-## License
 
-This project is licensed under the **ISC License**. See [LICENSE](LICENSE) for the complete license text.
-
-## Developer
-
-**Nayaab Zameer**  
-CSE undergrad at Indian Institute of Information Technology, Lucknow
-
-[Repository](https://github.com/nybzmr/IIITL_MESS_PORTAL)
