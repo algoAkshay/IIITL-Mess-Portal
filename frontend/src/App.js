@@ -30,6 +30,22 @@ export default function App() {
                         <Route path="/scan-qr" element={<ScanQRPage />} />
                     </Route>
                 </Routes>
+                <Layout.Footer
+                    style={{
+                        marginTop: "auto",
+                        textAlign: "center",
+                        padding: "12px 16px",
+                        background: "#fff",
+                        borderTop: "1px solid #f0f0f0",
+                        fontSize: "13px",
+                        color: "#595959",
+                    }}
+                >
+                    Student-built project by Akshay Kumar. Not an official IIIT Lucknow website. Contact:{" "}
+                    <a href="mailto:akshaykumarsingh071825@gmail.com">akshaykumarsingh071825@gmail.com</a>
+                    {" · "}
+                    <a href="/privacy.html">Privacy Policy</a>
+                </Layout.Footer>
             </Layout>
         </div>
     );

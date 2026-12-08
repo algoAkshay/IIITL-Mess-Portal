@@ -97,6 +97,11 @@ export default function SchedulePage() {
 
     return (
         <div className={classes.menuBody}>
+            {!status.loggedIn ? (
+                <Typography.Paragraph style={{ textAlign: 'center', margin: '1rem 0.5rem 0', color: '#595959' }}>
+                    This is a mess menu and meal coupon portal for IIIT Lucknow students. Sign-in happens on Google&apos;s own page.
+                </Typography.Paragraph>
+            ) : null}
             <h1>TIMING</h1>
             <Table 
                 loading={!timingRow.length} 

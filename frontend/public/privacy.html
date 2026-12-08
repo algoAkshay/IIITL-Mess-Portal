@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — IIITL Mess Portal</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #222;
+      background: #fff;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    h2 { margin-top: 1.75rem; font-size: 1.15rem; }
+    .meta { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    a { color: #1990ff; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e8e8e8;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="meta">
+    Student-built project by Akshay Kumar. Not an official IIIT Lucknow website.
+    Contact: <a href="mailto:akshaykumarsingh071825@gmail.com">akshaykumarsingh071825@gmail.com</a>
+  </p>
+
+  <p>
+    This page explains what personal data IIITL Mess Portal collects and how it is used.
+    Sign-in is handled through Google OAuth 2.0 on Google&apos;s own sign-in page.
+  </p>
+
+  <h2>1. Data received from Google Sign-In</h2>
+  <p>
+    When you sign in with Google, the app requests the <code>profile</code> and <code>email</code> scopes
+    and reads only:
+  </p>
+  <ul>
+    <li>Your Google account ID (<code>googleId</code>)</li>
+    <li>Your display name (<code>displayName</code>)</li>
+    <li>Your primary email address (<code>email</code>)</li>
+  </ul>
+  <p>Google OAuth access tokens and refresh tokens are not stored by the app.</p>
+
+  <h2>2. Data stored in the database</h2>
+  <p>The app stores the following records in MongoDB:</p>
+  <ul>
+    <li><strong>Account profile:</strong> Google ID, display name, and email address.</li>
+    <li><strong>Meal coupons &amp; QR pass:</strong> Email address, a randomly generated 32-character hex QR secret, current/next-week start dates, purchase flag, and weekly meal selection/redemption booleans.</li>
+    <li><strong>Orders:</strong> Razorpay order ID, email address, Razorpay payment ID, consumption status, selected meals, coupon week start date, and any fulfillment error status.</li>
+    <li><strong>Dish ratings:</strong> Email address, weekday, meal, dish name, 1–5 star rating, date, and timestamps.</li>
+    <li><strong>Weekly menu, meal timings/prices, and job logs:</strong> Non-personal menu, pricing, and weekly reminder/rollover job status logs.</li>
+  </ul>
+
+  <h2>3. Data sent to third-party services</h2>
+  <ul>
+    <li>
+      <strong>Razorpay (payments):</strong> When creating a payment order, the backend sends only the calculated
+      INR amount (in paise), currency (<code>INR</code>), and a static project note to Razorpay. During checkout,
+      Razorpay Checkout runs in your browser and collects any payment method details directly under Razorpay&apos;s
+      own terms; Razorpay returns order ID, payment ID, and cryptographic signature for server-side verification.
+    </li>
+    <li>
+      <strong>Google Gemini (optional AI meal selector):</strong> Only if you use &ldquo;Auto Select Meals with Gemini&rdquo;
+      on the buy page, your entered dietary preference text and the weekly mess menu text are sent to the Google Gemini API.
+      Your name, email address, Google ID, and payment details are not sent to Gemini.
+    </li>
+    <li>
+      <strong>Email service (SMTP via Nodemailer):</strong> When configured, the weekly reminder job sends a reminder email
+      containing your email address (recipient) and display name (greeting) if you have not purchased coupons for the coming week.
+    </li>
+  </ul>
+
+  <h2>4. Cookies and sessions</h2>
+  <p>
+    The app sets one HTTP-only session cookie (<code>httpOnly</code>, <code>sameSite: lax</code>, <code>secure</code> in production)
+    backed by a MongoDB session store with a 14-day expiry. This cookie is used only to keep you signed in and protect requests.
+    The app does not use advertising or analytics cookies.
+  </p>
+
+  <h2>5. Data deletion &amp; contact</h2>
+  <p>
+    To request deletion of your stored profile, coupon, order, or dish rating data, email
+    <a href="mailto:akshaykumarsingh071825@gmail.com">akshaykumarsingh071825@gmail.com</a>
+    from your registered email address. Signing out destroys your active server session.
+  </p>
+
+  <footer>
+    <a href="/">Back to Home</a>
+  </footer>
+</body>
+</html>
